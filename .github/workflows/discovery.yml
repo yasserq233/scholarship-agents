@@ -5,17 +5,20 @@ on:
   workflow_dispatch: {}
 permissions:
   contents: write
-concurrency:
-  group: discovery
-  cancel-in-progress: false
 jobs:
   run:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Show files
+        run: |
+          pwd
+          ls -la
+          git log -1 --oneline
       - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
-      - run: pip install -r requirements.txt
+        with:
+          python-version: "3.12"
+      - run: pip install anthropic pydantic apscheduler python-dotenv
       - run: python main.py once
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
